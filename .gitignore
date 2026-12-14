@@ -1,4 +1,8 @@
 node_modules/
+**/Testing/
+**/Utilerias/
+**/Utilities/
+**/DarkBox/
 
 # Archivos generados por las herramientas.
 AnalizadorDependencias/Reportes/
