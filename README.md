@@ -25,6 +25,17 @@ Colección de utilidades de línea de comandos para analizar y transformar compo
 
 Todas las herramientas leen desde `Testing/` y conservan esos archivos sin cambios. Los archivos procesados y los reportes se guardan en `output/`, manteniendo el nombre base y la extensión del archivo de entrada cuando se genera una copia.
 
+## Guías por herramienta
+
+- [Analizador de dependencias](AnalizadorDependencias/README.md)
+- [Comparador SQL](ComparadorSQL/README.md)
+- [Conversor de listas `<BR>`](ConvertidorListasBR/README.md)
+- [Editor de campos](EditorCamposIntelisis/README.md)
+- [Extractor de listas](ExtractorListasIntelisis/README.md)
+- [Formateador Intelisis](FormateadorIntelisis/README.md)
+- [Herramientas de codificación](GestorCodificacion/README.md)
+- [Limpiador Intelisis y SQL](LimpiadorIntelisisSQL/README.md)
+
 ## Uso
 
 ```bash
