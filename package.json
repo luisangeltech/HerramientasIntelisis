@@ -1,0 +1,35 @@
+{
+  "name": "herramientas-intelisis",
+  "version": "2.0.0",
+  "description": "Utilidades de línea de comandos para analizar, comparar, formatear y transformar componentes Intelisis y SQL.",
+  "main": "shared/index.js",
+  "scripts": {
+    "analizar:dependencias": "node AnalizadorDependencias/desglouser.js",
+    "editar:campos": "node EditorCamposIntelisis/editorDeCampos.js",
+    "comparar:sql": "node ComparadorSQL/index.js",
+    "formatear:intelisis": "node FormateadorIntelisis/formatQ.js",
+    "convertir:listas-br": "node ConvertidorListasBR/toNewVersionList.js",
+    "extraer:listas": "node ExtractorListasIntelisis/listToArray.js",
+    "revisar:codificacion:intelisis": "node GestorCodificacion/testObjIntls.js",
+    "convertir:codificacion:intelisis": "node GestorCodificacion/tipificarCodificacionIntls.js",
+    "revisar:codificacion:sql": "node GestorCodificacion/testingSQL.js",
+    "limpiar:archivos": "node LimpiadorIntelisisSQL/transformato.js",
+    "desglouser": "node AnalizadorDependencias/desglouser.js",
+    "editor": "node EditorCamposIntelisis/editorDeCampos.js",
+    "compare": "node ComparadorSQL/index.js",
+    "formatq": "node FormateadorIntelisis/formatQ.js",
+    "list-br": "node ConvertidorListasBR/toNewVersionList.js",
+    "list-array": "node ExtractorListasIntelisis/listToArray.js",
+    "tipificar:intls": "node GestorCodificacion/tipificarCodificacionIntls.js",
+    "tipificar:sql": "node GestorCodificacion/testingSQL.js",
+    "tipificar:check": "node GestorCodificacion/testObjIntls.js",
+    "transformato": "node LimpiadorIntelisisSQL/transformato.js"
+  },
+  "author": "Luis Angel Peña",
+  "license": "ISC",
+  "dependencies": {
+    "chardet": "^0.8.0",
+    "iconv-lite": "^0.5.0",
+    "ramda": "^0.26.1"
+  }
+}
