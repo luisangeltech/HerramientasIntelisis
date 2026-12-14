@@ -4,6 +4,7 @@
   "description": "Utilidades de línea de comandos para analizar, comparar, formatear y transformar componentes Intelisis y SQL.",
   "main": "shared/index.js",
   "scripts": {
+    "test": "node --test",
     "analizar:dependencias": "node AnalizadorDependencias/index.js",
     "editar:campos": "node EditorCamposIntelisis/index.js",
     "comparar:sql": "node ComparadorSQL/index.js",

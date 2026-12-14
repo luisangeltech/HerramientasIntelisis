@@ -2,7 +2,7 @@ const { removeTabs, trimLines, collapseSpaces, removeEmptyLines } = require('../
 
 const SQL_PATTERNS = {
   ansis: /SET(?:\s|\n)*(QUOTED_IDENTIFIER|ANSI_NULLS|ANSI_WARNINGS)(?:\s|\n)*(OFF|ON)|GO/gi,
-  withNoLock: /(?:\s|\n)*with\((?:\s|\n)*(row|no)lock(?:\s|\n)*\)(?:\s|\n)*/gi,
+  withNoLock: /(?:\s|\n)*with\s*\((?:\s|\n)*(row|no)lock(?:\s|\n)*\)(?:\s|\n)*/gi,
   lineComments: /(--+).*/gm,
   multiLineComments: /\/\*(?:[^/*]|\/(?!\*)|\*(?!\/))*\*\//g,
 }

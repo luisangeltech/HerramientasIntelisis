@@ -12,7 +12,7 @@ async function run() {
   // Analizar un archivo individual
   console.log(analyzeIntelisisFile(SAMPLE_FILE, REPORTS_DIR))
 
-  // Analizar todos los archivos compatibles en la carpeta Testing
+  // Analizar todos los archivos compatibles en la carpeta Testing.
   await processDirectory(TESTING_DIR, ALLOWED_EXTENSIONS, filePath => {
     console.log('----------------------------------------------------------')
     console.log(path.basename(filePath))

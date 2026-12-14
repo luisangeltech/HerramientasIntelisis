@@ -34,6 +34,14 @@ npm run analizar:dependencias
 
 Sustituye el último comando por el de la herramienta que necesites. Los directorios `Testing`, `Data` y `Data2` son rutas de trabajo específicas de cada utilidad; revisa la tabla antes de copiar archivos. Algunas rutas se definen directamente en los scripts y no son argumentos de línea de comandos.
 
+## Pruebas automatizadas
+
+Las pruebas usan el ejecutor integrado de Node.js y siguen el patrón `*.test.js`.
+
+```bash
+npm test
+```
+
 ## Organización
 
 - `shared/files/`: lectura y escritura de archivos, detección de codificación, extensiones comunes y procesamiento por lotes.
