@@ -2,7 +2,7 @@ const path = require('path')
 const { processDirectory } = require('../shared/files/batch')
 const { runCli } = require('../shared/utils/cli')
 const { appendFile, getFileName } = require('../shared/files/fileManager')
-const { extractListsFromFile } = require('./extractor')
+const { extractListsFromFile } = require('./intelisisListExtractor')
 
 const TARGET_DIR = path.join(__dirname, '..', 'AnalizadorDependencias', 'Testing')
 const REPORT_FILE = path.join(__dirname, 'Reporte.txt')

@@ -1,7 +1,7 @@
 const path = require('path')
 const { processDirectory } = require('../shared/files/batch')
 const { runCli } = require('../shared/utils/cli')
-const { analyzeIntelisisFile } = require('./analyzer')
+const { analyzeIntelisisFile } = require('./dependencyAnalyzer')
 
 const TESTING_DIR = path.join(__dirname, 'Testing')
 const REPORTS_DIR = path.join(__dirname, 'Reportes')

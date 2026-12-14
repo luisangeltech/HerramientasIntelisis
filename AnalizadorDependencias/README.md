@@ -10,4 +10,4 @@ Desde la raíz del repositorio, coloca los archivos `.frm`, `.tbl`, `.vis`, `.dl
 npm run analizar:dependencias
 ```
 
-Los reportes se guardan en `AnalizadorDependencias/Reportes/`. El punto de entrada es `desglouser.js`; la lógica de análisis está en `analyzer.js` y las funciones comunes se encuentran en `shared/`.
+Los reportes se guardan en `AnalizadorDependencias/Reportes/`. El punto de entrada es `index.js`; la lógica de análisis está en `dependencyAnalyzer.js` y las funciones comunes se encuentran en `shared/`.
