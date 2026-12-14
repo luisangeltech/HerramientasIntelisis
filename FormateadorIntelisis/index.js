@@ -9,14 +9,22 @@ const { formatIntelisisWithTabs } = require('../shared/intelisis/formatter')
 const TARGET_DIR = path.join(__dirname, 'Testing')
 const OUTPUT_DIR = path.join(__dirname, 'output')
 
+function formatFile(sourcePath, outputDir = OUTPUT_DIR) {
+  const originalContent = readFileAutoEncoding(sourcePath)
+  const formattedContent = formatIntelisisWithTabs(originalContent)
+  const outputPath = path.join(outputDir, path.basename(sourcePath))
+  writeFile(outputPath, formattedContent)
+  return outputPath
+}
+
 async function run() {
-  await processDirectory(TARGET_DIR, INTELISIS_COMPONENT_EXTENSIONS, filePath => {
-    const originalContent = readFileAutoEncoding(filePath)
-    const formattedContent = formatIntelisisWithTabs(originalContent)
-    writeFile(path.join(OUTPUT_DIR, path.basename(filePath)), formattedContent)
-  })
+  await processDirectory(TARGET_DIR, INTELISIS_COMPONENT_EXTENSIONS, sourcePath =>
+    formatFile(sourcePath)
+  )
 }
 
 if (require.main === module) {
   runCli(run)
 }
+
+module.exports = { formatFile }

@@ -40,7 +40,13 @@ function readFileAutoEncoding(filePath) {
  * @param {string} [encoding='utf8'] - Codificación de salida.
  */
 function writeFileWithEncoding(filePath, content, encoding = 'utf8') {
-  const buffer = iconvlite.encode(content, encoding)
+  let buffer = iconvlite.encode(content, encoding)
+  const normalizedEncoding = encoding.toLowerCase().replace(/[-_]/g, '')
+  const hasUtf16LeBom = buffer[0] === 0xff && buffer[1] === 0xfe
+  if (normalizedEncoding === 'utf16le' && !hasUtf16LeBom) {
+    buffer = Buffer.concat([Buffer.from([0xff, 0xfe]), buffer])
+  }
+
   ensureDirForFile(filePath)
   fs.writeFileSync(filePath, buffer)
 }

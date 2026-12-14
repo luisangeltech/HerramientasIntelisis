@@ -5,7 +5,10 @@
 function runCli(task) {
   Promise.resolve()
     .then(task)
-    .catch(error => console.error(error))
+    .catch(error => {
+      console.error(error)
+      process.exitCode = 1
+    })
 }
 
 module.exports = { runCli }

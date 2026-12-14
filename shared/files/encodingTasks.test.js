@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const { test } = require('node:test')
-const { convertFileEncoding } = require('./encoding')
+const { convertFileEncoding, detectEncoding } = require('./encoding')
 const { convertFilesEncodingWithReport } = require('./encodingTasks')
 
 test('convertFilesEncodingWithReport convierte una copia y conserva el archivo de prueba', t => {
@@ -22,7 +22,8 @@ test('convertFilesEncodingWithReport convierte una copia y conserva el archivo d
   try {
     const [outputPath] = convertFilesEncodingWithReport([sourcePath], 'utf16le', outputDirectory)
     assert.equal(fs.readFileSync(sourcePath).compare(originalBytes), 0)
-    assert.equal(fs.readFileSync(outputPath, 'utf16le'), sourceContent)
+    assert.equal(fs.readFileSync(outputPath, 'utf16le').replace(/^\uFEFF/, ''), sourceContent)
+    assert.equal(detectEncoding(outputPath), 'UTF-16LE')
   } finally {
     console.log = originalLog
   }
