@@ -2,6 +2,23 @@
 
 Colección de utilidades de línea de comandos para analizar y transformar componentes de Intelisis y scripts SQL. Los comandos se ejecutan desde esta carpeta y usan las rutas de entrada y salida indicadas en cada sección.
 
+Este repositorio es la versión consolidada y ejecutable de la colección. Cada proyecto también conserva su repositorio histórico independiente; esos repositorios mantienen sus commits originales y no se mezclan con el historial de esta colección.
+
+## Proyectos e historia
+
+| Herramienta en esta colección | Repositorio histórico |
+| --- | --- |
+| Analizador de dependencias | [Desglouser](https://github.com/luisangeltech/Desglouser) |
+| Comparador SQL | [FilesCompare](https://github.com/luisangeltech/FilesCompare) |
+| Conversor de listas `<BR>` | [listBrToField](https://github.com/luisangeltech/listBrToField) |
+| Editor de campos | [EditorDeCampos](https://github.com/luisangeltech/EditorDeCampos) |
+| Extractor de listas | [ListToArray](https://github.com/luisangeltech/ListToArray) |
+| Formateador Intelisis | [FormatQ](https://github.com/luisangeltech/FormatQ) |
+| Gestor de codificación | [TipificarCodificacion](https://github.com/luisangeltech/TipificarCodificacion) |
+| Limpiador Intelisis y SQL | [Transformato](https://github.com/luisangeltech/Transformato) |
+
+La colección general permite instalar dependencias una vez y ejecutar versiones preparadas para trabajar de forma consistente. Los enlaces llevan a los proyectos originales para consultar su historia y evolución independiente.
+
 ## Requisitos
 
 - Node.js y npm.
