@@ -11,3 +11,6 @@ npm run limpiar:archivos
 ```
 
 El resultado se escribe en `LimpiadorIntelisisSQL/output/`, con codificación UTF-16LE para SQL y Latin-1 para los demás archivos. Los nombres de archivo se conservan y las entradas de `Testing/` no se modifican.
+## Repositorio independiente
+
+La versión autónoma de esta herramienta y su historial propio están en [Transformato](https://github.com/luisangeltech/Transformato).

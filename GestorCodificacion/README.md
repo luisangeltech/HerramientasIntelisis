@@ -29,3 +29,6 @@ Usa `ComparadorSQL/Testing/Original/dbo.AjusteAnual.StoredProcedure.sql` como en
 ```bash
 npm run revisar:codificacion:sql
 ```
+## Repositorio independiente
+
+La versión autónoma de esta herramienta y su historial propio están en [TipificarCodificacion](https://github.com/luisangeltech/TipificarCodificacion).

@@ -2,11 +2,11 @@
 
 Colección de utilidades de línea de comandos para analizar y transformar componentes de Intelisis y scripts SQL. Los comandos se ejecutan desde esta carpeta y usan las rutas de entrada y salida indicadas en cada sección.
 
-Este repositorio es la versión consolidada y ejecutable de la colección. Cada proyecto también conserva su repositorio histórico independiente; esos repositorios mantienen sus commits originales y no se mezclan con el historial de esta colección.
+Este repositorio reúne la colección ejecutable y funciona como portafolio. Cada herramienta también tiene un repositorio independiente con su propio historial y una edición ejecutable autónoma. Los historiales se mantienen separados: no se reescriben ni se combinan.
 
 ## Proyectos e historia
 
-| Herramienta en esta colección | Repositorio histórico |
+| Herramienta | Repositorio independiente e historial |
 | --- | --- |
 | Analizador de dependencias | [Desglouser](https://github.com/luisangeltech/Desglouser) |
 | Comparador SQL | [FilesCompare](https://github.com/luisangeltech/FilesCompare) |
@@ -17,7 +17,7 @@ Este repositorio es la versión consolidada y ejecutable de la colección. Cada 
 | Gestor de codificación | [TipificarCodificacion](https://github.com/luisangeltech/TipificarCodificacion) |
 | Limpiador Intelisis y SQL | [Transformato](https://github.com/luisangeltech/Transformato) |
 
-La colección general permite instalar dependencias una vez y ejecutar versiones preparadas para trabajar de forma consistente. Los enlaces llevan a los proyectos originales para consultar su historia y evolución independiente.
+Puedes clonar la colección para ejecutar todas las herramientas desde un mismo lugar, o clonar cualquiera de los repositorios independientes para ejecutar solo esa herramienta. En ambos casos, las entradas de ejemplo se conservan y los resultados se escriben en carpetas `output/`.
 
 ## Requisitos
 

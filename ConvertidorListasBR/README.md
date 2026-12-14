@@ -11,3 +11,6 @@ npm run convertir:listas-br
 ```
 
 Los archivos convertidos y `reporte.txt` se guardan en `ConvertidorListasBR/output/` con el mismo nombre que cada entrada. Los archivos de `Testing/` no se modifican.
+## Repositorio independiente
+
+La versión autónoma de esta herramienta y su historial propio están en [listBrToField](https://github.com/luisangeltech/listBrToField).

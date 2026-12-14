@@ -11,3 +11,6 @@ npm run extraer:listas
 ```
 
 El resultado se agrega a `ExtractorListasIntelisis/output/reporte.txt`. La herramienta solo lee los componentes de entrada.
+## Repositorio independiente
+
+La versión autónoma de esta herramienta y su historial propio están en [ListToArray](https://github.com/luisangeltech/ListToArray).

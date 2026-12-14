@@ -11,3 +11,6 @@ npm run editar:campos
 ```
 
 Las copias editadas y `reporte.txt` se guardan en `EditorCamposIntelisis/output/`. Los formularios originales permanecen intactos.
+## Repositorio independiente
+
+La versión autónoma de esta herramienta y su historial propio están en [EditorDeCampos](https://github.com/luisangeltech/EditorDeCampos).

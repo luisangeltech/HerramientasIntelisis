@@ -11,3 +11,6 @@ npm run comparar:sql
 ```
 
 El reporte se guarda en `ComparadorSQL/output/reporte.txt`. Las dos carpetas de entrada permanecen intactas.
+## Repositorio independiente
+
+La versión autónoma de esta herramienta y su historial propio están en [FilesCompare](https://github.com/luisangeltech/FilesCompare).
