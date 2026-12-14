@@ -7,12 +7,13 @@ const { readFileAutoEncoding } = require('../shared/files/encoding')
 const { formatIntelisisWithTabs } = require('../shared/intelisis/formatter')
 
 const TARGET_DIR = path.join(__dirname, 'Testing')
+const OUTPUT_DIR = path.join(__dirname, 'output')
 
 async function run() {
   await processDirectory(TARGET_DIR, INTELISIS_COMPONENT_EXTENSIONS, filePath => {
     const originalContent = readFileAutoEncoding(filePath)
     const formattedContent = formatIntelisisWithTabs(originalContent)
-    writeFile(filePath, formattedContent)
+    writeFile(path.join(OUTPUT_DIR, path.basename(filePath)), formattedContent)
   })
 }
 

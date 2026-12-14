@@ -136,6 +136,34 @@ function writeFile(filePath, content) {
 }
 
 /**
+ * Copia un archivo a un directorio de resultados conservando su nombre.
+ * Rechaza una ruta destino que coincida con el archivo fuente.
+ * @param {string} sourcePath
+ * @param {string} outputDir
+ * @returns {string} Ruta del archivo copiado.
+ */
+function copyFileToDirectory(sourcePath, outputDir) {
+  const outputPath = path.join(outputDir, path.basename(sourcePath))
+  if (path.resolve(sourcePath) === path.resolve(outputPath)) {
+    throw new Error('El directorio de salida debe ser distinto al directorio de entrada.')
+  }
+
+  ensureDirForFile(outputPath)
+  fs.copyFileSync(sourcePath, outputPath)
+  return outputPath
+}
+
+/**
+ * Copia una colección de archivos a un directorio de resultados.
+ * @param {string[]} sourcePaths
+ * @param {string} outputDir
+ * @returns {string[]} Rutas de los archivos copiados.
+ */
+function copyFilesToDirectory(sourcePaths, outputDir) {
+  return sourcePaths.map(sourcePath => copyFileToDirectory(sourcePath, outputDir))
+}
+
+/**
  * Agrega contenido al final de un archivo (creándolo si no existe).
  * @param {string} filePath
  * @param {string} content
@@ -179,6 +207,8 @@ module.exports = {
   getAllFilesRecursive,
   readFile,
   writeFile,
+  copyFileToDirectory,
+  copyFilesToDirectory,
   appendFile,
   deleteIfEmpty,
   getFileName,

@@ -1,6 +1,6 @@
 const path = require('path')
 const { escapeRegExp } = require('../utils/regex')
-const { appendFile, writeFile, deleteIfEmpty } = require('../files/fileManager')
+const { appendFile, writeFile } = require('../files/fileManager')
 const { uniqueArray } = require('../utils/collections')
 const {
   stripIntelisisComments,
@@ -36,13 +36,17 @@ function maviToEspName(filePath) {
 
 /**
  * Separa componentes cuya cabecera no coincide con el archivo actual,
- * moviéndolos a archivos `*_MAVI.esp` en `outputDir` y limpiando el archivo origen.
+ * guardando tanto el archivo ajustado como los componentes separados en `outputDir`.
  * @param {string} filePath
  * @param {string} content
- * @param {string} [outputDir='Testing']
+ * @param {string} [outputDir=directorio output junto al directorio de entrada]
  */
-function splitMisplacedComponents(filePath, content, outputDir = 'Testing') {
-  if (deleteIfEmpty(filePath, content)) return
+function splitMisplacedComponents(
+  filePath,
+  content,
+  outputDir = path.join(path.dirname(path.dirname(filePath)), 'output')
+) {
+  if (!/\w+/.test(content)) return
 
   const expectedCompPrefix = maviToEspName(filePath)
   const withSentinel = `${content}\n[`
@@ -54,6 +58,11 @@ function splitMisplacedComponents(filePath, content, outputDir = 'Testing') {
   )
 
   if (!misplacedRegex.test(cleanText)) return
+
+  const outputFilePath = path.join(outputDir, path.basename(filePath))
+  if (path.resolve(outputFilePath) === path.resolve(filePath)) {
+    throw new Error('El directorio de salida debe ser distinto al directorio de entrada.')
+  }
 
   const misplacedText = `${cleanText.match(misplacedRegex).join('\n')}\n[`
   const compHeaders = misplacedText.match(/(?<=\[).*?\.(frm|vis|tbl|dlg|rep)/gi)
@@ -74,11 +83,7 @@ function splitMisplacedComponents(filePath, content, outputDir = 'Testing') {
 
   let remaining = withSentinel.replace(misplacedRegex, '')
   remaining = stripTrailingBracket(remaining)
-  if (!/\w+/.test(stripIntelisisComments(remaining))) {
-    deleteIfEmpty(filePath, remaining)
-  } else {
-    writeFile(filePath, remaining)
-  }
+  writeFile(outputFilePath, remaining)
 }
 
 module.exports = {

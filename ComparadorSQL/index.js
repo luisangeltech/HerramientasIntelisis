@@ -8,7 +8,7 @@ const { removeWithNoLock } = require('../shared/sql/cleaner')
 const { deepObjectToText } = require('../shared/utils/collections')
 const { runCli } = require('../shared/utils/cli')
 
-const DEFAULT_REPORT_PATH = path.join(__dirname, 'Report.txt')
+const DEFAULT_REPORT_PATH = path.join(__dirname, 'output', 'reporte.txt')
 
 /**
  * Normaliza un archivo para comparación eliminando diferencias irrelevantes (ej. WITH NOLOCK/ROWLOCK).
@@ -78,7 +78,7 @@ function compareDirectories(dir1, dir2, extensions = SQL_EXTENSIONS) {
 }
 
 /**
- * Escribe el reporte de diferencias en `Report.txt`.
+ * Escribe el reporte de diferencias en `output/reporte.txt`.
  * @param {unknown} data
  * @param {string} [reportPath=DEFAULT_REPORT_PATH]
  */
@@ -120,8 +120,8 @@ function generateComparisonReport(dir1, dir2, includeResult, transform = results
 const reportFile = R.curry((filePath, dir2) => generateReport(getDiff(filePath, dir2)))
 
 if (require.main === module) {
-  const dir1 = path.join(__dirname, 'Data')
-  const dir2 = path.join(__dirname, 'Data2')
+  const dir1 = path.join(__dirname, 'Testing', 'Original')
+  const dir2 = path.join(__dirname, 'Testing', 'Comparison')
 
   runCli(() => reportChangesDetailList(dir1, dir2))
 }

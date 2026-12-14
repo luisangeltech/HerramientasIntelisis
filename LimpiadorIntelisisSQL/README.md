@@ -10,4 +10,4 @@ Coloca archivos `.sql`, `.vis`, `.frm`, `.esp`, `.tbl`, `.rep` o `.dlg` en `Limp
 npm run limpiar:archivos
 ```
 
-El resultado se escribe en `LimpiadorIntelisisSQL/Data/`, con codificación UTF-16LE para SQL y Latin-1 para los demás archivos. La carpeta de entrada no se sobrescribe.
+El resultado se escribe en `LimpiadorIntelisisSQL/output/`, con codificación UTF-16LE para SQL y Latin-1 para los demás archivos. Los nombres de archivo se conservan y las entradas de `Testing/` no se modifican.

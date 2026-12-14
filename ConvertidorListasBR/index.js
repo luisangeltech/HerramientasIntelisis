@@ -4,6 +4,7 @@ const { convertBrFieldsToNewListVersion } = require('../shared/intelisis/fields'
 const { runCli } = require('../shared/utils/cli')
 
 const TARGET_DIR = path.join(__dirname, 'Testing')
+const OUTPUT_DIR = path.join(__dirname, 'output')
 const ALLOWED_EXTENSIONS = ['.vis', '.tbl']
 
 async function run() {
@@ -11,6 +12,7 @@ async function run() {
 
   convertBrFieldsToNewListVersion({
     files,
+    outputDir: OUTPUT_DIR,
     field: ['ListaCampos', 'SQL', 'ListaEnCaptura'],
     rgx: [
       /<BR>/gi,

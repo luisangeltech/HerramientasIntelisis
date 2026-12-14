@@ -4,7 +4,7 @@ const { runCli } = require('../shared/utils/cli')
 const { analyzeIntelisisFile } = require('./dependencyAnalyzer')
 
 const TESTING_DIR = path.join(__dirname, 'Testing')
-const REPORTS_DIR = path.join(__dirname, 'Reportes')
+const REPORTS_DIR = path.join(__dirname, 'output')
 const SAMPLE_FILE = path.join(TESTING_DIR, 'DM0269OrdenadorRutaDeRepartoFrm.frm')
 const ALLOWED_EXTENSIONS = ['.frm', '.tbl', '.vis', '.dlg', '.rep']
 

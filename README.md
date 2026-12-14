@@ -12,18 +12,18 @@ Colección de utilidades de línea de comandos para analizar y transformar compo
 
 | Comando | Función | Entrada | Resultado |
 | --- | --- | --- | --- |
-| `npm run analizar:dependencias` | Analiza referencias SQL e Intelisis en componentes y genera reportes `RO-*.txt`. | `AnalizadorDependencias/Testing/` (`.frm`, `.tbl`, `.vis`, `.dlg`, `.rep`) | `AnalizadorDependencias/Reportes/` |
-| `npm run editar:campos` | Aplica cambios predefinidos a campos de formularios y registra los archivos procesados. | `EditorCamposIntelisis/Testing/` (`.frm`) | Modifica los formularios y agrega entradas a `EditorCamposIntelisis/Reporte.txt`. |
-| `npm run comparar:sql` | Compara scripts SQL del mismo nombre en dos carpetas. Ignora diferencias de `WITH (NOLOCK)` y `WITH (ROWLOCK)`. | `ComparadorSQL/Data/` y `ComparadorSQL/Data2/` (`.sql`) | `ComparadorSQL/Report.txt` |
-| `npm run formatear:intelisis` | Normaliza la indentación de componentes Intelisis. | `FormateadorIntelisis/Testing/` (`.vis`, `.frm`, `.esp`, `.tbl`, `.rep`, `.dlg`) | Sobrescribe los archivos de entrada. |
-| `npm run convertir:listas-br` | Convierte listas separadas por `<BR>` a la estructura de lista por campo de Intelisis. | `ConvertidorListasBR/Testing/` (`.vis`, `.tbl`) | Actualiza los archivos de entrada compatibles. |
-| `npm run extraer:listas` | Extrae listas y campos de configuración de componentes Intelisis. | `AnalizadorDependencias/Testing/` (`.frm`, `.rep`, `.tbl`, `.vis`) | Agrega resultados a `ExtractorListasIntelisis/Reporte.txt`. |
-| `npm run revisar:codificacion:intelisis` | Muestra los componentes Intelisis cuya codificación detectada no es ISO-8859-1. | `AnalizadorDependencias/Testing/` | Reporta discrepancias en la consola; no convierte archivos. |
-| `npm run convertir:codificacion:intelisis` | Convierte componentes Intelisis de una carpeta a ASCII. | `GestorCodificacion/Testing/` (`.vis`, `.frm`, `.esp`, `.tbl`, `.rep`, `.dlg`) | Sobrescribe los archivos convertidos y muestra la codificación antes y después. |
-| `npm run revisar:codificacion:sql` | Convierte el SQL de muestra a UTF-16LE y revisa los `.sql` de la carpeta. | Archivo configurado y `ComparadorSQL/Data/` | Sobrescribe el archivo de muestra y reporta discrepancias en la consola. |
-| `npm run limpiar:archivos` | Limpia políticas y comentarios SQL y normaliza espacios de componentes Intelisis. | `LimpiadorIntelisisSQL/Testing/` (`.sql`, `.vis`, `.frm`, `.esp`, `.tbl`, `.rep`, `.dlg`) | Archivos limpios en `LimpiadorIntelisisSQL/Data/`; no modifica la entrada. |
+| `npm run analizar:dependencias` | Analiza referencias SQL e Intelisis. | `AnalizadorDependencias/Testing/` | Reportes `reporte-*.txt` en `AnalizadorDependencias/output/`. |
+| `npm run editar:campos` | Aplica los cambios de campos configurados a formularios. | `EditorCamposIntelisis/Testing/` (`.frm`) | Copias editadas y `reporte.txt` en `EditorCamposIntelisis/output/`. |
+| `npm run comparar:sql` | Compara scripts del mismo nombre e ignora diferencias de `WITH (NOLOCK)` y `WITH (ROWLOCK)`. | `ComparadorSQL/Testing/Original/` y `ComparadorSQL/Testing/Comparison/` | `ComparadorSQL/output/reporte.txt`. |
+| `npm run formatear:intelisis` | Normaliza la indentación de componentes Intelisis. | `FormateadorIntelisis/Testing/` | Copias formateadas en `FormateadorIntelisis/output/`. |
+| `npm run convertir:listas-br` | Convierte listas separadas por `<BR>` al formato de lista de Intelisis. | `ConvertidorListasBR/Testing/` (`.vis`, `.tbl`) | Copias convertidas y `reporte.txt` en `ConvertidorListasBR/output/`. |
+| `npm run extraer:listas` | Extrae listas y campos de configuración. | `AnalizadorDependencias/Testing/` | `ExtractorListasIntelisis/output/reporte.txt`. |
+| `npm run revisar:codificacion:intelisis` | Reporta componentes que no usan ISO-8859-1. | `AnalizadorDependencias/Testing/` | Discrepancias en la consola; no convierte archivos. |
+| `npm run convertir:codificacion:intelisis` | Convierte componentes Intelisis a ASCII. | `GestorCodificacion/Testing/` | Copias convertidas en `GestorCodificacion/output/`. |
+| `npm run revisar:codificacion:sql` | Convierte a UTF-16LE una copia del SQL de muestra y revisa su codificación. | `ComparadorSQL/Testing/Original/` | Copia convertida en `GestorCodificacion/output/`. |
+| `npm run limpiar:archivos` | Limpia políticas y comentarios SQL y normaliza espacios de componentes. | `LimpiadorIntelisisSQL/Testing/` | Archivos procesados en `LimpiadorIntelisisSQL/output/`. |
 
-> **Precaución:** `editar:campos`, `formatear:intelisis`, `convertir:listas-br` y `convertir:codificacion:intelisis` pueden modificar los archivos de entrada. Conserva una copia antes de ejecutarlos.
+Todas las herramientas leen desde `Testing/` y conservan esos archivos sin cambios. Los archivos procesados y los reportes se guardan en `output/`, manteniendo el nombre base y la extensión del archivo de entrada cuando se genera una copia.
 
 ## Uso
 
@@ -32,7 +32,7 @@ npm install
 npm run analizar:dependencias
 ```
 
-Sustituye el último comando por el de la herramienta que necesites. Los directorios `Testing`, `Data` y `Data2` son rutas de trabajo específicas de cada utilidad; revisa la tabla antes de copiar archivos. Algunas rutas se definen directamente en los scripts y no son argumentos de línea de comandos.
+Sustituye el último comando por el de la herramienta que necesites. En el comparador SQL, `Testing/Original/` y `Testing/Comparison/` contienen las dos versiones de entrada. Algunas rutas se definen directamente en los scripts y no son argumentos de línea de comandos.
 
 ## Pruebas automatizadas
 

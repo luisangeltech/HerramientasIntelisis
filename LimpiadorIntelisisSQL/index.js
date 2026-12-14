@@ -7,7 +7,7 @@ const { runCli } = require('../shared/utils/cli')
 const { cleanSqlCode } = require('../shared/sql/cleaner')
 const { normalizeIntelisisWhitespace } = require('../shared/intelisis/formatter')
 
-const DEFAULT_OUTPUT_DIR = path.join(__dirname, 'Data')
+const DEFAULT_OUTPUT_DIR = path.join(__dirname, 'output')
 const DEFAULT_INPUT_DIR = path.join(__dirname, 'Testing')
 const ALLOWED_EXTENSIONS = [...SQL_EXTENSIONS, ...INTELISIS_COMPONENT_EXTENSIONS]
 
@@ -21,16 +21,19 @@ const cleanContent = R.pipe(
 
 /**
  * Procesa un archivo según su extensión (`.sql` en `utf16le`, resto en `latin1`)
- * y guarda el resultado limpio en `outputDir` (o sobrescribe el archivo original si `overwrite=true`).
+ * y guarda el resultado limpio en `outputDir`, sin modificar el archivo fuente.
  * @param {string} filePath
- * @param {{ outputDir?: string, overwrite?: boolean }} [options]
+ * @param {{ outputDir?: string }} [options]
  * @returns {{ file: string, status: boolean }}
  */
 function processFile(filePath, options = {}) {
-  const { outputDir = DEFAULT_OUTPUT_DIR, overwrite = false } = options
+  const { outputDir = DEFAULT_OUTPUT_DIR } = options
   const encoding = path.extname(filePath).toLowerCase() === '.sql' ? 'utf16le' : 'latin1'
   const fileName = path.basename(filePath)
-  const targetPath = overwrite ? filePath : path.join(outputDir, fileName)
+  const targetPath = path.join(outputDir, fileName)
+  if (path.resolve(filePath) === path.resolve(targetPath)) {
+    throw new Error('El directorio de salida debe ser distinto al directorio de entrada.')
+  }
 
   const original = readFileWithEncoding(filePath, encoding)
   const cleaned = cleanContent(original)
@@ -46,7 +49,7 @@ function processFile(filePath, options = {}) {
  * Procesa todos los archivos de una carpeta filtrados por extensión.
  * @param {string[]} extensions
  * @param {string} dirPath
- * @param {{ outputDir?: string, overwrite?: boolean }} [options]
+ * @param {{ outputDir?: string }} [options]
  * @returns {{ file: string, status: boolean }[]}
  */
 function processDirectory(extensions, dirPath, options = {}) {
@@ -57,7 +60,7 @@ function processDirectory(extensions, dirPath, options = {}) {
  * Procesa una lista de nombres de archivo relativos a `rootDir`.
  * @param {string[]} fileNames
  * @param {string} rootDir
- * @param {{ outputDir?: string, overwrite?: boolean }} [options]
+ * @param {{ outputDir?: string }} [options]
  * @returns {{ file: string, status: boolean }[]}
  */
 function processFileList(fileNames, rootDir, options = {}) {

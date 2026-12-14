@@ -1,25 +1,35 @@
+const path = require('path')
 const { getFilteredFiles } = require('./fileManager')
 const { detectEncoding, convertFileEncoding } = require('./encoding')
 
 /**
- * Convierte una lista de archivos y muestra su codificación antes y después.
- * @param {string[]} filePaths
+ * Copia una lista de archivos a `outputDir`, los convierte y muestra su codificación.
+ * @param {string[]} sourcePaths
  * @param {string} targetEncoding
+ * @param {string} outputDir
+ * @returns {string[]} Rutas de los archivos convertidos.
  */
-function convertFilesEncodingWithReport(filePaths, targetEncoding) {
+function convertFilesEncodingWithReport(sourcePaths, targetEncoding, outputDir) {
+  if (!outputDir) {
+    throw new Error('Se requiere outputDir para conservar intactos los archivos de entrada.')
+  }
+
   console.log('\n------------------------------------------------\nAntes:')
-  for (const filePath of filePaths) {
+  for (const filePath of sourcePaths) {
     console.log(filePath, '->', detectEncoding(filePath))
   }
 
-  for (const filePath of filePaths) {
-    convertFileEncoding(filePath, targetEncoding)
-  }
+  const outputPaths = sourcePaths.map(sourcePath => {
+    const outputPath = path.join(outputDir, path.basename(sourcePath))
+    convertFileEncoding(sourcePath, targetEncoding, outputPath)
+    return outputPath
+  })
 
   console.log('\n------------------------------------------------\nDespués:')
-  for (const filePath of filePaths) {
+  for (const filePath of outputPaths) {
     console.log(filePath, '->', detectEncoding(filePath))
   }
+  return outputPaths
 }
 
 /**
@@ -27,10 +37,17 @@ function convertFilesEncodingWithReport(filePaths, targetEncoding) {
  * @param {string} dirPath
  * @param {string[]} extensions
  * @param {string} targetEncoding
+ * @param {string} [outputDir=directorio hermano llamado output]
+ * @returns {Promise<string[]>} Rutas de los archivos convertidos.
  */
-async function convertDirectoryEncoding(dirPath, extensions, targetEncoding) {
+async function convertDirectoryEncoding(
+  dirPath,
+  extensions,
+  targetEncoding,
+  outputDir = path.join(path.dirname(dirPath), 'output')
+) {
   const files = await getFilteredFiles(dirPath, extensions)
-  convertFilesEncodingWithReport(files, targetEncoding)
+  return convertFilesEncodingWithReport(files, targetEncoding, outputDir)
 }
 
 /**

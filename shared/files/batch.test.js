@@ -3,7 +3,7 @@ const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
 const { test } = require('node:test')
-const { getFilteredFilesSync } = require('./fileManager')
+const { copyFileToDirectory, getFilteredFilesSync } = require('./fileManager')
 const { processDirectory, processDirectorySync } = require('./batch')
 
 function createTempDirectory() {
@@ -45,4 +45,20 @@ test('processDirectorySync transforma los archivos compatibles', t => {
   const results = processDirectorySync(directory, '.frm', filePath => path.basename(filePath))
 
   assert.deepEqual(results, ['forma.frm'])
+})
+
+test('copyFileToDirectory conserva el original y copia el mismo nombre a output', t => {
+  const directory = createTempDirectory()
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }))
+  const testDirectory = path.join(directory, 'Testing')
+  const sourcePath = path.join(testDirectory, 'Forma.frm')
+  const sourceContent = '[Forma]\nNombre=Ventas'
+  fs.mkdirSync(testDirectory)
+  fs.writeFileSync(sourcePath, sourceContent)
+
+  const outputPath = copyFileToDirectory(sourcePath, path.join(directory, 'output'))
+
+  assert.equal(path.basename(outputPath), 'Forma.frm')
+  assert.equal(fs.readFileSync(sourcePath, 'utf8'), sourceContent)
+  assert.equal(fs.readFileSync(outputPath, 'utf8'), sourceContent)
 })

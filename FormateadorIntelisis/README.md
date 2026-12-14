@@ -10,4 +10,4 @@ Coloca los archivos `.vis`, `.frm`, `.esp`, `.tbl`, `.rep` o `.dlg` en `Formatea
 npm run formatear:intelisis
 ```
 
-El formato se aplica directamente a los archivos de entrada. Conserva una copia antes de ejecutar la herramienta si necesitas mantener el contenido original.
+El formato se escribe en `FormateadorIntelisis/output/` con los mismos nombres de archivo. Los archivos de `Testing/` permanecen intactos.

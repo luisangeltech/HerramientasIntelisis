@@ -3,10 +3,4 @@ node_modules/
 **/Utilerias/
 **/Utilities/
 **/DarkBox/
-
-# Archivos generados por las herramientas.
-AnalizadorDependencias/Reportes/
-ComparadorSQL/Report.txt
-ExtractorListasIntelisis/Reporte.txt
-ExtractorListasIntelisis/log.txt
-LimpiadorIntelisisSQL/Data/
+**/output/

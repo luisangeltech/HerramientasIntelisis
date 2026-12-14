@@ -12,7 +12,7 @@ const EXTENSION_CONFIG = {
   '.rep': { rootComponent: 'Reportes', fields: CAMPOS_VIS_Y_REP },
 }
 
-const DEFAULT_REPORT_PATH = path.join(__dirname, 'Reporte.txt')
+const DEFAULT_REPORT_PATH = path.join(__dirname, 'output', 'reporte.txt')
 
 /**
  * Interpreta el valor de un campo de lista según su tipo en Intelisis.
@@ -99,7 +99,7 @@ function extractComponentLists(fields, componentName, parsedObj, reportPath) {
 }
 
 /**
- * Extrae las listas de configuración de un archivo Intelisis y las registra en `Reporte.txt`.
+ * Extrae listas de configuración y las agrega al reporte indicado.
  * @param {string} filePath
  * @param {string} [reportPath=DEFAULT_REPORT_PATH]
  */

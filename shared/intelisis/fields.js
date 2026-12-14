@@ -1,6 +1,7 @@
+const path = require('path')
 const fs = require('fs')
 const { readFileAutoEncoding } = require('../files/encoding')
-const { appendFile, writeFile } = require('../files/fileManager')
+const { appendFile, writeFile, copyFileToDirectory } = require('../files/fileManager')
 const { escapeRegExp, replaceBlock } = require('../utils/regex')
 const { getValueType } = require('../utils/validation')
 const { uniqueArray } = require('../utils/collections')
@@ -43,7 +44,7 @@ function buildConditionRegExp(condition, strictEnd = true) {
  * @param {string} params.fieldName - Nombre del campo a modificar.
  * @param {string} params.componentName - Nombre del componente `[Componente]`.
  * @param {string} params.newValue - Nuevo valor a asignar después del `=`.
- * @param {string} [params.reportPath='Reporte.txt'] - Ruta del archivo de log.
+ * @param {string} [params.reportPath] - Ruta del reporte de cambios.
  * @returns {string | false} Nuevo contenido del archivo o `false` si no aplicó el cambio.
  */
 function updateFieldInComponent({
@@ -52,7 +53,7 @@ function updateFieldInComponent({
   fieldName,
   componentName,
   newValue,
-  reportPath = 'Reporte.txt',
+  reportPath = path.join(process.cwd(), 'output', 'reporte.txt'),
 }) {
   const escapedComp = escapeRegExp(componentName)
   const compExistsRegex = new RegExp(`\\[${escapedComp}\\]`, 'gi')
@@ -124,6 +125,19 @@ function updateFieldInComponent({
 }
 
 /**
+ * Obtiene el archivo de reporte de la herramienta que procesa `filePath`.
+ * @param {string} filePath
+ * @returns {string}
+ */
+function getOutputReportPath(filePath) {
+  const inputDirectory = path.dirname(filePath)
+  const toolDirectory = ['testing', 'output'].includes(path.basename(inputDirectory).toLowerCase())
+    ? path.dirname(inputDirectory)
+    : inputDirectory
+  return path.join(toolDirectory, 'output', 'reporte.txt')
+}
+
+/**
  * Modifica el valor de un campo cuando su contenido coincide al final de línea con `condition`.
  * @param {string} filePath
  * @param {string} condition
@@ -132,7 +146,14 @@ function updateFieldInComponent({
  * @param {string} newValue
  * @returns {string | false}
  */
-function changeFieldContent(filePath, condition, fieldName, componentName, newValue, reportPath) {
+function changeFieldContent(
+  filePath,
+  condition,
+  fieldName,
+  componentName,
+  newValue,
+  reportPath = getOutputReportPath(filePath)
+) {
   const fileContent = `${readFileAutoEncoding(filePath)}\n[`
   const conditionRegex = condition ? buildConditionRegExp(condition, true) : new RegExp('', 'gim')
 
@@ -156,7 +177,15 @@ function changeFieldContent(filePath, condition, fieldName, componentName, newVa
  * @param {string} newValue
  * @returns {string | false}
  */
-function specialChangeField(filePath, forceCondition, condition, fieldName, componentName, newValue) {
+function specialChangeField(
+  filePath,
+  forceCondition,
+  condition,
+  fieldName,
+  componentName,
+  newValue,
+  reportPath = getOutputReportPath(filePath)
+) {
   if (typeof forceCondition !== 'boolean' && condition !== '') {
     console.log('Ingresa "true" si necesitas una condicion en el texto, "false" si no')
     return false
@@ -177,6 +206,7 @@ function specialChangeField(filePath, forceCondition, condition, fieldName, comp
     fieldName,
     componentName,
     newValue,
+    reportPath,
   })
 }
 
@@ -272,17 +302,22 @@ function convertBrStringToListSection(value, splitRegex) {
 
 /**
  * Convierte campos con `<BR>` en secciones `[Componente.Campo]` tipo `(Lista)` para los archivos indicados.
- * @param {{ files: string[], field: string[], rgx: RegExp[] }} options
+ * @param {{ files: string[], field: string[], rgx: RegExp[], outputDir: string }} options
  */
 function convertBrFieldsToNewListVersion(options) {
+  if (!options.outputDir) {
+    throw new Error('Se requiere outputDir para conservar intactos los archivos de entrada.')
+  }
+
   const fieldPairs = options.field.map((fieldName, idx) => ({
     fieldName,
     regex: options.rgx[idx],
   }))
 
-  for (const filePath of options.files) {
-    console.log(filePath)
-    const cleanText = stripIntelisisComments(readFileAutoEncoding(filePath))
+  for (const sourcePath of options.files) {
+    const outputPath = copyFileToDirectory(sourcePath, options.outputDir)
+    console.log(sourcePath)
+    const cleanText = stripIntelisisComments(readFileAutoEncoding(sourcePath))
     const parsedObj = mergeContinueFieldsInObject(parseIntelisisToObject(cleanText))
 
     for (const { fieldName, regex } of fieldPairs) {
@@ -291,11 +326,18 @@ function convertBrFieldsToNewListVersion(options) {
         if (!value || !regex.test(value)) continue
 
         const newListSection = `\n[${compName}.${fieldName}]\n${convertBrStringToListSection(value, regex)}`
-        const updatedFileContent = changeFieldContent(filePath, '', fieldName, compName, '(Lista)')
+        const updatedFileContent = changeFieldContent(
+          outputPath,
+          '',
+          fieldName,
+          compName,
+          '(Lista)',
+          path.join(options.outputDir, 'reporte.txt')
+        )
 
         if (updatedFileContent !== false) {
-          writeFile(filePath, updatedFileContent)
-          fs.appendFileSync(filePath, newListSection)
+          writeFile(outputPath, updatedFileContent)
+          fs.appendFileSync(outputPath, newListSection)
         }
         break
       }

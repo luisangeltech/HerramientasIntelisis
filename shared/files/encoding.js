@@ -1,6 +1,8 @@
 const fs = require('fs')
+const path = require('path')
 const chardet = require('chardet')
 const iconvlite = require('iconv-lite')
+const { ensureDirForFile } = require('./fileManager')
 
 /**
  * Detecta la codificación original de un archivo.
@@ -39,17 +41,23 @@ function readFileAutoEncoding(filePath) {
  */
 function writeFileWithEncoding(filePath, content, encoding = 'utf8') {
   const buffer = iconvlite.encode(content, encoding)
+  ensureDirForFile(filePath)
   fs.writeFileSync(filePath, buffer)
 }
 
 /**
- * Convierte un archivo de su codificación detectada hacia una codificación destino.
- * @param {string} filePath - Ruta del archivo.
+ * Escribe una copia de un archivo en una codificación destino sin alterar la fuente.
+ * @param {string} sourcePath - Ruta del archivo fuente.
  * @param {string} targetEncoding - Codificación destino.
+ * @param {string} outputPath - Ruta de salida, distinta a la fuente.
  */
-function convertFileEncoding(filePath, targetEncoding) {
-  const content = readFileAutoEncoding(filePath)
-  writeFileWithEncoding(filePath, content, targetEncoding)
+function convertFileEncoding(sourcePath, targetEncoding, outputPath) {
+  if (!outputPath || path.resolve(sourcePath) === path.resolve(outputPath)) {
+    throw new Error('Indica una ruta de salida distinta al archivo fuente.')
+  }
+
+  const content = readFileAutoEncoding(sourcePath)
+  writeFileWithEncoding(outputPath, content, targetEncoding)
 }
 
 module.exports = {

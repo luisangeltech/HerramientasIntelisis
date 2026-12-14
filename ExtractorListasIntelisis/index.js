@@ -5,7 +5,7 @@ const { appendFile, getFileName } = require('../shared/files/fileManager')
 const { extractListsFromFile } = require('./intelisisListExtractor')
 
 const TARGET_DIR = path.join(__dirname, '..', 'AnalizadorDependencias', 'Testing')
-const REPORT_FILE = path.join(__dirname, 'Reporte.txt')
+const REPORT_FILE = path.join(__dirname, 'output', 'reporte.txt')
 const ALLOWED_EXTENSIONS = ['.frm', '.rep', '.tbl', '.vis']
 
 async function run() {

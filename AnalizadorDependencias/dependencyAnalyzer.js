@@ -160,7 +160,7 @@ function writeDependencyReport(summary, reportFileName, reportsDir) {
  */
 function buildReportFileName(filePath) {
   const base = path.basename(filePath).replace(/\.(?=\w{3}$)/, '_')
-  return `RO-${base}.txt`
+  return `reporte-${base}.txt`
 }
 
 /**
@@ -200,10 +200,10 @@ function analyzeObjectDependencies(parsedObj, filePath, reportsDir) {
 /**
  * Analiza un archivo Intelisis completo, resolviendo campos `<CONTINUA>` y extrayendo sus dependencias.
  * @param {string} filePath - Ruta del archivo Intelisis.
- * @param {string} [reportsDir='Reportes'] - Carpeta destino de reportes.
+ * @param {string} [reportsDir='output'] - Carpeta para reportes.
  * @returns {Record<string, any>}
  */
-function analyzeIntelisisFile(filePath, reportsDir = path.join(__dirname, 'Reportes')) {
+function analyzeIntelisisFile(filePath, reportsDir = path.join(__dirname, 'output')) {
   const rawContent = readFileAutoEncoding(filePath)
   const cleanContent = removeSqlComments(stripIntelisisComments(rawContent)).replace(/&/g, '')
   const parsedObj = mergeContinueFieldsInObject(parseIntelisisToObject(cleanContent))
